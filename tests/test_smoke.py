@@ -246,3 +246,18 @@ def test_teardown_dry_run_deletes_nothing():
     endpoint.undeploy_all.assert_called_once()
     endpoint.delete.assert_called_once()
     index.delete.assert_called_once()
+
+
+def test_embedding_cli_rejects_a_partial_index_with_textless_documents(tmp_path):
+    processed = tmp_path / "processed-documents"
+    processed.mkdir()
+    (processed / "blank_processed.json").write_text(json.dumps({"text": ""}))
+    (processed / "valid_processed.json").write_text(
+        json.dumps({"text": "A synthetic document with text."})
+    )
+
+    result = run([os.path.join(ROOT, "scripts/create_embeddings.py"), "--local"], cwd=tmp_path)
+
+    assert result.returncode == 1
+    assert "blank_processed.json" in result.stdout
+    assert "1 documents skipped (no text)" in result.stdout
