@@ -67,13 +67,15 @@ def create_embeddings(project_id, location, bucket_name, processed_docs_prefix, 
     print(f"Creating embeddings with {embedder.model_name}...")
 
     records, metadata = [], {}
+    skipped_no_text = 0
     for file_path in tqdm(json_files):
         doc_id = os.path.basename(file_path)  # Use filename as document ID for consistency
         with open(file_path) as fh:
             doc_data = json.load(fh)
 
         content = extract_document_content(doc_data)
-        if not content:
+        if not content.strip():
+            skipped_no_text += 1
             print(f"Warning: Could not extract content from {file_path}")
             continue
 
@@ -98,6 +100,9 @@ def create_embeddings(project_id, location, bucket_name, processed_docs_prefix, 
             "category": category,
         }
 
+    if skipped_no_text:
+        print(f"{skipped_no_text} documents skipped (no text)")
+
     if not records:
         raise SystemExit("No embeddings were created.")
 
@@ -113,6 +118,8 @@ def create_embeddings(project_id, location, bucket_name, processed_docs_prefix, 
         with open(metadata_path, "w") as fh:
             json.dump(metadata, fh, indent=2)
         print(f"Saved {len(records)} embeddings ({len(records[0]['embedding'])} dimensions) to {embedding_path}")
+        if skipped_no_text:
+            raise SystemExit(1)
         return embedding_path
 
     from google.cloud import storage
@@ -121,6 +128,8 @@ def create_embeddings(project_id, location, bucket_name, processed_docs_prefix, 
     embedding_blob.upload_from_string(embeddings_lines)
     bucket.blob(metadata_path).upload_from_string(json.dumps(metadata, indent=2))
     print(f"Uploaded {len(records)} embeddings to {embedding_blob.name}")
+    if skipped_no_text:
+        raise SystemExit(1)
     return f"gs://{bucket_name}/{embedding_blob.name}"
 
 
