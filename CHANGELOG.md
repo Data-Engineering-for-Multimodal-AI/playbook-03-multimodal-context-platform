@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- `scripts/process_documents.py` stops with an error, before writing anything, when two input
+  documents would get the same output file name (#12, @yushuosun).
+- `scripts/create_embeddings.py` reports how many documents had no text and exits with status 1
+  when it skipped any. The embeddings of the other documents are kept (#13, @henrivalle).
+
 ## v1.1.0 (2026-11-26)
 
 Nothing the book shows has changed.
