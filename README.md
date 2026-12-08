@@ -646,5 +646,7 @@ MIT; see [LICENSE](LICENSE). The sample documents in `data/` are MIT-licensed to
 
 ---
 
-[The book](https://oreil.ly/data-engineering-multimodal) · [All playbooks](https://github.com/Data-Engineering-for-Multimodal-AI#playbooks) · Previous: [Playbook 02](https://github.com/Data-Engineering-for-Multimodal-AI/playbook-02-multimodal-feature-store-streambuy) · Next: [Playbook 04](https://github.com/Data-Engineering-for-Multimodal-AI/playbook-04-multimodal-ingestion-pipeline)
+Part of [The Playbooks](https://github.com/Data-Engineering-for-Multimodal-AI/playbooks), the companion code for the book. If this playbook helped you, star that repo so other readers can find it.
+
+[The book](https://oreil.ly/data-engineering-multimodal) · [All playbooks](https://github.com/Data-Engineering-for-Multimodal-AI/playbooks#playbooks) · Previous: [Playbook 02](https://github.com/Data-Engineering-for-Multimodal-AI/playbook-02-multimodal-feature-store-streambuy) · Next: [Playbook 04](https://github.com/Data-Engineering-for-Multimodal-AI/playbook-04-multimodal-ingestion-pipeline)
 <!-- Substack post for this playbook: add link here -->
